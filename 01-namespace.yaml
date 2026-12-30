@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadate:
+  name: roboshop
+  labels:
+    project: network-demo
+    environment: dev
