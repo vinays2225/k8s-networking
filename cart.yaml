@@ -67,12 +67,12 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: user
+  name: cart
   namespace: roboshop
 spec:
   podSelector:
     matchLabels:
-      component: user
+      component: cart
   policyTypes:
     - Ingress
   ingress:
