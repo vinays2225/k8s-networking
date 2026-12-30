@@ -84,25 +84,25 @@ spec:
     port: 8080 # service port
     targetPort: 8080 # container port
 ---
-# apiVersion: networking.k8s.io/v1
-# kind: NetworkPolicy
-# metadata:
-#   name: catalogue
-#   namespace: roboshop
-# spec:
-#   podSelector:
-#     matchLabels:
-#       component: catalogue
-#   policyTypes:
-#     - Ingress
-#   ingress:
-#     - from:
-#         - podSelector:
-#             matchLabels:
-#               component: frontend
-#         - podSelector:
-#             matchLabels:
-#               component: cart
-#       ports:
-#         - protocol: TCP
-#           port: 8080
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: catalogue
+  namespace: roboshop
+spec:
+  podSelector:
+    matchLabels:
+      component: catalogue
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              component: frontend
+        - podSelector:
+            matchLabels:
+              component: cart
+      ports:
+        - protocol: TCP
+          port: 8080

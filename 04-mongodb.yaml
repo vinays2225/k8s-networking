@@ -48,25 +48,25 @@ spec:
     port: 27017 # service port
     targetPort: 27017 # container port
 ---
-# apiVersion: networking.k8s.io/v1
-# kind: NetworkPolicy
-# metadata:
-#   name: mongodb
-#   namespace: roboshop
-# spec:
-#   podSelector:
-#     matchLabels:
-#       component: mongodb
-#   policyTypes:
-#     - Ingress
-#   ingress:
-#     - from:
-#         - podSelector:
-#             matchLabels:
-#               component: catalogue
-#         - podSelector:
-#             matchLabels:
-#               component: user
-#       ports:
-#         - protocol: TCP
-#           port: 27017
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  podSelector:
+    matchLabels:
+      component: mongodb
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              component: catalogue
+        - podSelector:
+            matchLabels:
+              component: user
+      ports:
+        - protocol: TCP
+          port: 27017
